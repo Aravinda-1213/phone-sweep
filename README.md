@@ -182,7 +182,16 @@ Google asks every small free program to use its own "key". Making one is free an
 
 ## Is it safe?
 
-**When it deletes after an upload or save.** It copies each file to the laptop and compares it with the phone. It then looks in the destination folder again. The file is deleted from the phone only if an identical copy is there. If the internet drops, the disk fills up or anything does not match, the file stays on the phone and is listed under **Activity**.
+**It never deletes a file from your phone until it is sure the copy is safe.** Say you upload a beach photo and choose **Delete from phone**:
+
+1. It uploads the photo to your Drive folder.
+2. It looks in Drive and checks: is the photo really there, and is it exactly the same?
+3. **If yes**, it deletes the photo from your phone.
+4. **If no**, it leaves the photo on your phone.
+
+So if the internet stops or your Drive gets full halfway, you do not lose anything. Click **Activity** to see which files did not make it. **Save to laptop** works the same way, but checks your laptop folder.
+
+The red **Delete…** button is different. It deletes straight away and does not save a copy anywhere.
 
 **It never overwrites.** If a different file has the same name, yours is saved as `name (2)`.
 
