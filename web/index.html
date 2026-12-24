@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Phone Sweep</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+
+<aside id="side">
+  <h1>Phone Sweep</h1>
+  <div id="storage" hidden>
+    <p><b id="free"></b> free of <span id="capacity"></span></p>
+    <div class="meter"><i id="used"></i></div>
+  </div>
+  <nav id="months" aria-label="Months"></nav>
+</aside>
+
+<header id="top">
+  <div id="kinds" role="group" aria-label="Show only"></div>
+  <span class="grow"></span>
+  <label class="field">Sort
+    <select id="sort">
+      <option value="new">Newest first</option>
+      <option value="old">Oldest first</option>
+      <option value="big">Largest first</option>
+      <option value="small">Smallest first</option>
+    </select>
+  </label>
+  <button id="dups">Find duplicates</button>
+  <button id="activityToggle" aria-expanded="false" aria-controls="activity">Activity</button>
+</header>
+
+<main id="library" tabindex="-1"></main>
+
+<section id="activity" aria-label="Activity" hidden>
+  <h2>Activity</h2>
+  <p class="hint">Sets run one after another. You can keep choosing files while they do.</p>
+  <div id="jobs"></div>
+</section>
+
+<div id="bar" role="toolbar" aria-label="Selected files" hidden>
+  <div id="count"></div>
+  <button id="untick">Untick all</button>
+  <span class="grow"></span>
+  <button id="toDrive" class="mark">Google Drive&hellip;</button>
+  <button id="toLaptop" class="mark">Save to laptop&hellip;</button>
+  <button id="del" class="danger">Delete&hellip;</button>
+</div>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<dialog id="driveDlg" aria-labelledby="driveTitle">
+  <h2 id="driveTitle"></h2>
+  <div class="row">
+    <label class="field grow">Account <select id="drive"></select></label>
+    <button id="relogin">Log in again</button>
+    <button id="addDrive">Add account</button>
+  </div>
+  <p id="email" class="hint"></p>
+  <form id="loginForm" class="panel" hidden>
+    <label>Short name for this account <input name="name" required pattern="[A-Za-z0-9_][A-Za-z0-9_\-]*" title="Letters, numbers, - and _ only" placeholder="personal" autocomplete="off"></label>
+    <div id="clientFields">
+      <p class="hint">First time only. The README shows how to get these two for free.</p>
+      <label>Google client ID <input name="id" autocomplete="off"></label>
+      <label>Google client secret <input name="secret" type="password" autocomplete="off"></label>
+    </div>
+    <div class="row end"><button type="button" id="loginCancel">Back</button><button class="primary">Sign in with Google</button></div>
+  </form>
+  <div id="browser">
+    <div id="crumbs"></div>
+    <div id="folders"></div>
+    <form id="mkForm" class="row"><input name="name" class="grow" placeholder="New folder name, for example Goa 2024" aria-label="New folder name" autocomplete="off"><button>Create folder</button></form>
+  </div>
+  <fieldset class="after"><legend>After uploading</legend>
+    <label><input type="radio" name="driveAfter" value="keep" checked> <span><b>Keep on phone</b>Only upload a copy</span></label>
+    <label><input type="radio" name="driveAfter" value="remove"> <span><b>Delete from phone</b>Once each file is confirmed in Drive</span></label>
+  </fieldset>
+  <p id="driveMsg" class="msg" role="status"></p>
+  <div class="row end"><button data-close>Cancel</button><button id="driveGo" class="primary">Upload</button></div>
+</dialog>
+
+<dialog id="laptopDlg" aria-labelledby="laptopTitle">
+  <h2 id="laptopTitle"></h2>
+  <div class="row panel"><span id="laptopFolder" class="grow path"></span><button id="chooseFolder">Change folder&hellip;</button></div>
+  <fieldset class="after"><legend>After saving</legend>
+    <label><input type="radio" name="laptopAfter" value="keep" checked> <span><b>Keep on phone</b>Only save a copy</span></label>
+    <label><input type="radio" name="laptopAfter" value="remove"> <span><b>Delete from phone</b>Once each copy is checked</span></label>
+  </fieldset>
+  <p id="laptopMsg" class="msg" role="status"></p>
+  <div class="row end"><button data-close>Cancel</button><button id="laptopGo" class="primary">Save</button></div>
+</dialog>
+
+<dialog id="deleteDlg" aria-labelledby="deleteTitle">
+  <h2 id="deleteTitle"></h2>
+  <ul id="deleteList"></ul>
+  <p id="deleteWarn"></p>
+  <div class="row end"><button data-close autofocus>Cancel</button><button id="deleteGo" class="danger">Delete for good</button></div>
+</dialog>
+
+<dialog id="viewer" aria-label="Preview">
+  <div id="stage"></div>
+  <div id="viewInfo" class="row">
+    <div class="grow"><b id="viewName"></b><span id="viewMeta" class="hint"></span></div>
+    <button id="prev" aria-label="Previous file">&larr;</button><button id="next" aria-label="Next file">&rarr;</button>
+    <button id="viewPick"></button><button id="viewOpen">Open on laptop</button><button data-close>Close</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</html>
